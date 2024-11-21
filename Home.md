@@ -67,7 +67,7 @@ Below is a detailed list of the pin connections between the **ESP32 WROOM** and 
 | **Module**      | **ESP32 Pin**    |
 |-----------------|------------------|
 | BLUE (Vtouch)   | ---              |
-| RED (Vin)       | 3.3V             |
+| RED (Vin)       | 3.3V or 5V       |
 | YELLOW (Sout)   | ---              |
 | GREEN (TD)      | GPIO16 (RX_PIN)  |
 | WHITE (RD)      | GPIO17 (TX_PIN)  |
