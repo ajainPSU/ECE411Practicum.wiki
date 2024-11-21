@@ -1,155 +1,143 @@
-# ECE411Practicum - Fingerprint + RFID Lockbox
+# ECE411 Practicum - Fingerprint + RFID Lockbox
 
-Welcome to the **Fingerprint + RFID Lockbox** GitHub Wiki. This wiki contains documentation, setup guides, and additional information about the project, which integrates **fingerprint recognition** and **RFID authentication** to secure a lockbox using the **ESP32 Wroom** module.
-
-## Table of Contents
-
-1. [Project Overview](#project-overview)
-2. [Hardware Setup](#hardware-setup)
-3. [Software Setup](#software-setup)
-4. [System Functionality](#system-functionality)
-5. [Testing](#testing)
-6. [Troubleshooting](#troubleshooting)
-7. [Team Meeting Notes](#team-meeting-notes)
-8. [Contributing](#contributing)
-9. [License](#license)
-
----
+## Team Members
+- Felix Moss
+- Davyd Gamza
+- Alex Jain
+- Anthony Le
 
 ## Project Overview
 
-### Description:
-
-The **Fingerprint + RFID Lockbox** system uses **fingerprint authentication** and **RFID** to control access to a secure box. The system includes the following features:
-- **Fingerprint Sensor:** Uses the **Adafruit Fingerprint Sensor** to authenticate users.
-- **RFID Scanner:** Uses the **MFRC522 RFID module** to read and authenticate RFID tags.
-- **Relay Lock Mechanism:** Unlocks the box when both authentication methods succeed.
-- **ESP32 Wroom:** The central microcontroller that controls all hardware and system logic.
-- **TFT Display:** Provides visual feedback to the user.
-
-### Key Components:
-- **ESP32 Wroom** module
-- **Adafruit Fingerprint Sensor** (UART-based)
-- **MFRC522 RFID Module**
-- **TFT ILI9163C Display**
-- **Relay for lock mechanism**
+This project integrates an **ESP32 WROOM** microcontroller with a **Fingerprint Sensor**, **RFID Reader**, **OLED Display**, and a **Relay** module to create an **Access Control System**. The system uses both **RFID** and **Fingerprint** authentication to unlock a lockbox for a defined period of time. 
 
 ---
 
-## Hardware Setup
-
-### Pin Connections:
-Refer to the table below for the pin definitions of the ESP32 and connected modules:
-
-| **Component**             | **ESP32 Pin** |
-|---------------------------|---------------|
-| **TFT Display (ILI9163C)** | GPIO 15 (CS), GPIO 2 (DC), GPIO 4 (A0), GPIO 18 (SCK) |
-| **Fingerprint Sensor**     | GPIO 16 (RX), GPIO 17 (TX) |
-| **RFID Module (MFRC522)**  | GPIO 5 (CS), GPIO 3 (RST) |
-| **Relay**                  | GPIO 32 |
-
-### Wiring Diagram:
-You can include a visual wiring diagram of the system. A useful tool for this could be **Fritzing** or **Tinkercad**.
+## Table of Contents
+1. [Project Description](#project-description)
+2. [Hardware Requirements](#hardware-requirements)
+3. [Pin Connections](#pin-connections)
+4. [Code Overview](#code-overview)
+5. [Bill of Materials](#bill-of-materials)
+6. [License](#license)
 
 ---
 
-## Software Setup
+## Project Description
 
-### Required Libraries:
-To get started with the system, ensure you have the following libraries installed in your IDE:
-- **Adafruit Fingerprint Sensor Library**
-- **MFRC522 RFID Library**
-- **Adafruit GFX Library**
-- **TFT ILI9163C Library**
+The **Fingerprint + RFID Lockbox** uses the **ESP32 WROOM** microcontroller to handle authentication using two modules:
+- **Fingerprint Sensor (UART-based)**: This captures fingerprint data for verification.
+- **RFID Reader (MFRC522)**: This reads RFID tags for access control.
 
-### IDE Setup:
-1. **Install ESP32 Board**:
-   - Open the Arduino IDE and go to **File** > **Preferences**.
-   - Add the following URL to the **Additional Boards Manager URLs** field:
-     ```
-     https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json
-     ```
-   - Go to **Tools** > **Board** > **Boards Manager**, search for **ESP32**, and install the package.
-   
-2. **Install Libraries**:
-   - Go to **Sketch** > **Include Library** > **Manage Libraries** and search for the libraries:
-     - **Adafruit Fingerprint Sensor Library**
-     - **MFRC522**
-     - **Adafruit GFX Library**
-     - **TFT ILI9163C Library**
+The system uses a **TFT OLED Display** to provide feedback and instructions during the authentication process. Upon successful authentication (either through RFID or Fingerprint), the **Relay** module is activated to unlock the door or box for a defined duration.
 
 ---
 
-## System Functionality
+## Hardware Requirements
 
-### RFID Authentication:
-The system first prompts the user to scan their RFID tag. If the tag is valid, the system proceeds to fingerprint authentication.
-
-### Fingerprint Authentication:
-Once the RFID tag is authenticated, the user is prompted to place their finger on the fingerprint sensor. If the fingerprint matches an enrolled user, the system grants access.
-
-### Lock Mechanism:
-Upon successful authentication (RFID + fingerprint), the system triggers the relay to unlock the box for a predefined duration (e.g., 5 seconds). After the timeout, the relay is deactivated, locking the box again.
-
-### TFT Display Feedback:
-The system provides feedback via the TFT display at various stages:
-- **Booting up**
-- **Initializing components**
-- **Access granted/denied messages**
-- **Unlocking/locking animations**
+1. **ESP32 WROOM/Feather Dev Module**
+2. **TFT ILI9163C Display**
+3. **Adafruit Fingerprint Sensor (UART-based)**
+4. **MFRC522 RFID Module**
+5. **Relay for lock mechanism**
+6. **12V DC Power Adapter**
 
 ---
 
-## Testing
+## Pin Connections
 
-### Testing RFID:
-1. Upload the **RFID_Module** test code to the ESP32.
-2. Open the serial monitor to view the detected RFID UID.
-3. Ensure the system correctly recognizes valid and invalid RFID tags.
-
-### Testing Fingerprint:
-1. Upload the **Fingerprint Sensor Module** test code.
-2. Verify that the fingerprint sensor can capture and store fingerprints.
-3. Test fingerprint authentication with enrolled users.
-
-### Complete System Test:
-1. Upload the **Fully Integrated Module** code to the ESP32.
-2. Test the entire authentication flow (RFID → Fingerprint → Unlock).
-3. Ensure the lock mechanism operates correctly.
+Below is a detailed list of the pin connections between the **ESP32 WROOM** and the various modules used in the project.
 
 ---
 
-## Troubleshooting
+### OLED Display (ILI9163C)
 
-- **Fingerprint Sensor Not Responding:**
-  - Check the wiring of the fingerprint sensor.
-  - Ensure the sensor is initialized correctly in the code (`finger.verifyPassword()`).
-  - Recalibrate the sensor if necessary.
-
-- **RFID Not Detected:**
-  - Ensure the RFID module is correctly connected to the ESP32.
-  - Double-check the **CS** and **RST** pin definitions in the code.
-  - Test the RFID module using a simple RFID reader sketch.
-
-- **Relay Not Unlocking:**
-  - Check the relay wiring and ensure it is receiving the correct signal from the ESP32.
-  - Test the relay manually to ensure it functions properly.
+| **Module**      | **ESP32 Pin**    |
+|-----------------|------------------|
+| VCC             | 3.3V             |
+| GND             | GND              |
+| CS              | GPIO15           |
+| RESET           | GPIO4            |
+| A0              | GPIO2            |
+| SDA             | GPIO23           |
+| SCK             | GPIO18           |
+| LED             | 3.3V             |
 
 ---
 
-## Team Meeting Notes
+### Fingerprint Sensor
 
-The **Team Meeting Notes** section will contain meeting summaries, discussions, and decisions made by the team during development. It helps in tracking the project's progress and organizing tasks.
+| **Module**      | **ESP32 Pin**    |
+|-----------------|------------------|
+| BLUE (Vtouch)   | ---              |
+| RED (Vin)       | 3.3V             |
+| YELLOW (Sout)   | ---              |
+| GREEN (TD)      | GPIO16 (RX_PIN)  |
+| WHITE (RD)      | GPIO17 (TX_PIN)  |
+| BLACK (GND)     | GND              |
 
 ---
 
-## Contributing
+### RFID Sensor (MFRC522)
 
-If you would like to contribute to this project, please follow these steps:
-1. Fork the repository.
-2. Create a new branch for your feature or bug fix.
-3. Commit your changes.
-4. Open a pull request with a description of your changes.
+| **Module**      | **ESP32 Pin**    |
+|-----------------|------------------|
+| SDA (SS)        | GPIO5            |
+| SCK             | GPIO18           |
+| MOSI            | GPIO23           |
+| MISO            | GPIO19           |
+| IRQ             | ---              |
+| GND             | GND (on lock)    |
+| RST             | GPIO3            |
+| VCC             | 3.3V             |
+
+---
+
+### DC Power Adapter (12V)
+
+| **Module**      | **ESP32 Pin**    |
+|-----------------|------------------|
+| _ -Pin          | ---              |
+| _ +Pin (GND)    | GND              |
+| 5V              | ---              |
+
+---
+
+### 5V 1-Channel Relay
+
+| **Module**      | **ESP32 Pin**    |
+|-----------------|------------------|
+| COM             | VCC of lock      |
+| NO              | -Pin on Power Adapter |
+| IN              | GPIO32           |
+| DC-             | GND              |
+| DC+             | Vin              |
+
+---
+
+## Code Overview
+
+The system is coded using **Arduino IDE** with specific libraries for interfacing with the fingerprint sensor, RFID reader, OLED display, and relay. The flow is as follows:
+
+1. **Startup Phase**: Displays a welcome message on the OLED screen and initializes all connected modules.
+2. **Authentication Phase**:
+   - Scans for an RFID tag.
+   - If the RFID tag matches, it prompts for fingerprint authentication.
+   - If the fingerprint matches, it triggers the relay to unlock the system for a defined period.
+3. **Feedback Phase**: Provides visual feedback on the OLED display for each step of the process.
+
+---
+
+## Bill of Materials
+
+| **Component**              | **Description**                          | **Quantity** |
+|----------------------------|------------------------------------------|--------------|
+| ESP32 WROOM/Feather Module  | Microcontroller                          | 1            |
+| Adafruit Fingerprint Sensor | UART-based Fingerprint Sensor           | 1            |
+| MFRC522 RFID Reader        | RFID Module                              | 1            |
+| TFT ILI9163C Display        | 1.44" TFT OLED                          | 1            |
+| 5V 1-Channel Relay         | Relay to control locking mechanism       | 1            |
+| 12V DC Power Adapter       | Power supply for relay and ESP32         | 1            |
+| Miscellaneous Jumper Wires | Jumper Wires for connections            | Various      |
 
 ---
 
@@ -158,3 +146,8 @@ If you would like to contribute to this project, please follow these steps:
 This project is licensed under the **GPL-3.0 License**. See the [LICENSE](LICENSE) file for more details.
 
 ---
+
+## Notes
+
+- **ESP32_Feather_Wifi_Database** is no longer needed, and all references have been removed.
+- Ensure all **pin connections** match the specifications above for proper functionality.
