@@ -86,7 +86,7 @@ Below is a detailed list of the pin connections between the **ESP32 WROOM** and 
 | MOSI            | GPIO23           |
 | MISO            | GPIO19           |
 | IRQ             | ---              |
-| GND             | GND (on lock)    |
+| GND             | GND              |
 | RST             | GPIO3            |
 | VCC             | 3.3V             |
 
