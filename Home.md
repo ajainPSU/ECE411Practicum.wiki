@@ -96,8 +96,8 @@ Below is a detailed list of the pin connections between the **ESP32 WROOM** and 
 
 | **Module**      | **ESP32 Pin**    |
 |-----------------|------------------|
-| _ -Pin          | ---              |
-| _ +Pin (GND)    | GND              |
+| -Pin            | ---              |
+| +Pin (GND)      | GND              |
 | 5V              | ---              |
 
 ---
