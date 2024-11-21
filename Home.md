@@ -124,6 +124,7 @@ The system is coded using **Arduino IDE** with specific libraries for interfacin
    - If the RFID tag matches, it prompts for fingerprint authentication.
    - If the fingerprint matches, it triggers the relay to unlock the system for a defined period.
 3. **Feedback Phase**: Provides visual feedback on the OLED display for each step of the process.
+   - Lock will trigger from feedback and then turn off from feedback.
 
 ---
 
